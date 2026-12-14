@@ -33,7 +33,27 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include<stdio.h>
+void display(int n)
+{
+static float base=100.25;
+printf("%.2f ",base+n);
+base=base+100.25;
+}
+int main()
+{
+int input,i;
+printf("Enter the input: ");
+scanf("%d",&input);
+for(i=0;i<5;i++)
+{
+display(input);
+}
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{1AD4D816-C33C-44C5-9B97-60B3B3BA5A33}" src="https://github.com/user-attachments/assets/f5179467-d27c-4c9e-8b80-153e53c314d6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +99,62 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include<stdio.h>
+int add(int a,int b)
+{
+return a+b;
+}
+int subtract(int a,int b)
+{
+return a-b;
+}
+int multiply(int a,int b)
+{
+return a*b;
+}
+int divide(int a,int b)
+{
+return a/b;
+}
+int main()
+{
+int num1,num2,choice,result;
+int (*operation)(int,int);
+printf("Enter two numbers: ");
+scanf("%d%d",&num1,&num2);
+printf("1.Addition\n2.Subtraction\n3.Multiplication\n4.Division\n");
+printf("Enter your choice: ");
+scanf("%d",&choice);
+switch(choice)
+{
+case 1:
+operation=add;
+break;
+case 2:
+operation=subtract;
+break;
+case 3:
+operation=multiply;
+break;
+case 4:
+if(num2==0)
+{
+printf("Division by zero is not possible");
+return 0;
+}
+operation=divide;
+break;
+default:
+printf("Invalid choice");
+return 0;
+}
+result=operation(num1,num2);
+printf("Result = %d",result);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{7247C8E5-641A-4AC5-B3D9-4E706D1CF701}" src="https://github.com/user-attachments/assets/9473b776-885e-42e7-923c-688154bf9f61" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +198,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include<stdio.h>
+struct employee
+{
+int eno;
+char ename[50];
+float salary;
+};
+int main()
+{
+struct employee e[100];
+int n,i;
+float high;
+printf("Enter the number of employees: ");
+scanf("%d",&n);
+for(i=0;i<n;i++)
+{
+printf("Enter employee number: ");
+scanf("%d",&e[i].eno);
+printf("Enter employee name: ");
+scanf(" %[^\n]",e[i].ename);
+printf("Enter salary: ");
+scanf("%f",&e[i].salary);
+}
+high=e[0].salary;
+for(i=1;i<n;i++)
+{
+if(e[i].salary>high)
+high=e[i].salary;
+}
+printf("\nEmployee(s) with highest salary:\n");
+for(i=0;i<n;i++)
+{
+if(e[i].salary==high)
+{
+printf("Employee Number: %d\n",e[i].eno);
+printf("Employee Name: %s\n",e[i].ename);
+printf("Salary: %.2f\n",e[i].salary);
+}
+}
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{48C0E7B5-EAFD-4D7C-AAB7-7BD2CE87FB78}" src="https://github.com/user-attachments/assets/55beb47b-f69f-4b06-b5fa-f12ecbc6fb93" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +284,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include<stdio.h>
+struct date
+{
+int day,month,year;
+};
+void calculateAge(struct date *d)
+{
+int age;
+age=2026-d->year;
+if(d->month>12)
+age--;
+printf("Present age = %d years",age);
+}
+int main()
+{
+struct date d;
+printf("Enter date of birth (DD MM YYYY): ");
+scanf("%d%d%d",&d.day,&d.month,&d.year);
+calculateAge(&d);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{A2D48850-D105-478D-A7D7-CE9B25142AA0}" src="https://github.com/user-attachments/assets/06573395-6865-4739-a3c9-74a7834f61c8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +343,25 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include<stdio.h>
+union data
+{
+int num;
+};
+int main()
+{
+union data u;
+union data *ptr;
+ptr=&u;
+printf("Enter an integer: ");
+scanf("%d",&ptr->num);
+printf("Integer value = %d\n",ptr->num);
+printf("Character value = %c",ptr->num);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{5E0A2159-8C83-4FA7-B9AF-B34C841F446F}" src="https://github.com/user-attachments/assets/3ad76636-c80f-4017-a363-987217291c33" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
